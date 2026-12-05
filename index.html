@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Bhargav Thapar — Work Links</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#ffffff;
+    color:#1a1a1a;
+    font-family:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:56px 24px 48px;
+  }
+  a{color:#0b57d0;text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:#0842a0}
+
+  h1{
+    font-size:30px;line-height:1.2;font-weight:700;margin:0 0 10px;letter-spacing:-0.01em;
+  }
+  .intro{margin:0;font-size:17px;color:#333}
+
+  section{margin-top:48px}
+  h2{
+    font-size:20px;font-weight:700;margin:0 0 6px;line-height:1.3;
+  }
+  h2 a{color:#1a1a1a;text-decoration:none}
+  h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+  h3{
+    font-size:17px;font-weight:700;margin:26px 0 6px;line-height:1.35;color:#1a1a1a;
+  }
+  p{margin:0 0 10px;color:#333}
+  p:last-child{margin-bottom:0}
+  .links{font-size:15.5px}
+  .small{font-size:15.5px}
+
+  ul{margin:0 0 14px;padding-left:22px;color:#333}
+  ul:last-child{margin-bottom:0}
+  ul li{margin-bottom:6px}
+  ul li:last-child{margin-bottom:0}
+
+  footer{
+    margin-top:56px;padding-top:20px;border-top:1px solid #e3e3e3;
+    font-size:15.5px;color:#555;
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:40px 20px 40px}
+    body{font-size:16.5px}
+    h1{font-size:27px}
+    section{margin-top:40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Bhargav Thapar</h1>
+    <p class="intro">Builder. Founder of PitchVio. I build and ship complete software products.</p>
+  </header>
+
+  <section>
+    <h2><a href="https://pitchvio.com" target="_blank" rel="noopener">ComplyFleet</a></h2>
+    <p>A complete multi-tenant SaaS platform for fleet and trucking safety compliance, covering US OSHA recordkeeping and Canadian COR audit readiness. Live at <a href="https://pitchvio.com" target="_blank" rel="noopener">pitchvio.com</a>.</p>
+    <ul>
+      <li>Driver qualification (DQ) files with expiry tracking and document management</li>
+      <li>Vehicle inspection workflows (DVIR) and digital forms — 22 field types across 20 form families, with offline form submission that syncs later</li>
+      <li>Incident records with OSHA 300 and 301 form generation</li>
+      <li>COR audit tracker that keeps a company audit-ready through the year instead of scrambling before an audit</li>
+      <li>Live FMCSA carrier lookup (<a href="https://pitchvio.com/check" target="_blank" rel="noopener">pitchvio.com/check</a>) returning real federal carrier data — power units, drivers, safety record</li>
+      <li>Geofencing and a native J1939 decoder for vehicle data</li>
+      <li>Multi-tenant architecture with row-level tenant isolation, 45 database tables, 54 migrations</li>
+    </ul>
+    <p>About 209,000 lines of TypeScript (146,000 production, 63,000 tests) — 77 pages, 116 API routes, 154 components, 408 commits. Designed, built and deployed by me end to end. The source is private for commercial reasons; the live product is the public proof.</p>
+
+    <h3>ComplyFleet Gym — an RL environment built on the live app</h3>
+    <ul>
+      <li>214 tasks built on the real, running application (not mock data) — UI tasks, document-to-action tasks, policy-trap tasks, coding tasks, adversarial tasks (document injection, fake SOPs, cross-tenant documents, tampered evidence) and sealed held-out evaluation tasks</li>
+      <li>Every task is container-verified: full Docker CI green across all suites with zero verifier errors; scoring is strict, with 8 reward dimensions (completion, policy, safety, data integrity, evidence quality, security, efficiency, failure recovery) that explain a score without changing it</li>
+      <li>A deterministic “living world” on top of the app — 1 tenant, 6 roles, 12 drivers, 10 vehicles, 46 documents, 12 event types — proven reproducible: 3 runs at the same seed produce identical state, 58/58 events applied</li>
+      <li>Honest calibration: Mistral Large 4 passes 1 of 12 sampled tasks (8.3%, mean score 0.139) — the environment is deliberately hard, and the low number is published rather than hidden</li>
+      <li>Interop already working: OpenEnv runtime (live episode verified), Harbor execution verified, NeMo Gym adapter at protocol level, Hugging Face export; security audit found zero Critical/High/Medium issues and tenant isolation passed on all export surfaces</li>
+    </ul>
+    <p>This is a ready environment for evaluating and training agent models on real enterprise software — the work I would bring Grok models and Grok Build into.</p>
+  </section>
+
+  <section>
+    <h2><a href="https://github.com/bhargavthaparbusiness/pitchvioevals" target="_blank" rel="noopener">PitchVio Evals</a></h2>
+    <p>Open-source regression testing for LLM prompts, in TypeScript, with a web UI and a CLI.</p>
+    <ul>
+      <li>Define prompt test suites once, then re-run them on every prompt change to catch regressions before they ship</li>
+      <li>Deterministic assertions on model outputs, so results are checkable rather than vibes</li>
+      <li>Side-by-side prompt comparison to see exactly where a new prompt wins or loses against the old one</li>
+      <li>Built for the workflow I use myself when evaluating models and prompts — a natural place to add Grok as a compared provider</li>
+    </ul>
+    <p class="links"><a href="https://github.com/bhargavthaparbusiness/pitchvioevals" target="_blank" rel="noopener">github.com/bhargavthaparbusiness/pitchvioevals</a></p>
+  </section>
+
+  <section>
+    <h2><a href="https://github.com/bhargavthaparbusiness/ghostchi" target="_blank" rel="noopener">Ghostchi</a></h2>
+    <p>A Tamagotchi-style virtual pet, resurrected as a ghost — built and submitted to the Kiroween 2026 hackathon (Resurrection category).</p>
+    <ul>
+      <li>A complete little game in HTML, CSS and JavaScript: three care meters and three actions, a “haunt mode” that triggers when all three meters fall low, and a pet that never dies</li>
+      <li>Shipped end to end like a real product: 27/27 tests passing, a live playable demo, a demo video and a full Devpost submission</li>
+    </ul>
+    <p class="links"><a href="https://bhargavthaparbusiness.github.io/ghostchi/" target="_blank" rel="noopener">Live demo</a> · <a href="https://devpost.com/software/ghostchi" target="_blank" rel="noopener">Devpost</a> · <a href="https://www.youtube.com/watch?v=LpOfM9KKxxQ" target="_blank" rel="noopener">Video</a></p>
+  </section>
+
+  <section>
+    <h2>Future projects — what I plan to build with Grok</h2>
+
+    <h3>VaaniEval (open source)</h3>
+    <p>An open-source regression-testing toolkit for Indian-language voice and chat AI agents. It will ship ready-made test packs for public-service questions — government scheme eligibility, agriculture and health schemes — in Hindi, Bengali and Tamil, each in native script, romanised and code-mixed Hinglish forms, so developers can catch an agent giving citizens wrong information before it ships.</p>
+    <p>First thing I will build: a TypeScript CLI and GitHub Action with the ready-made test packs, using Grok Voice for simulated callers.</p>
+
+    <h3>CrashPulse India</h3>
+    <p>Real-time crash and hazard intelligence for Indian roads: detecting crashes, pile-ups, flooding and road hazards from public posts on X within minutes, verifying them against live fleet data from ComplyFleet, and warning drivers ahead of the danger with hands-free voice alerts in their own language. Road crashes killed 1,72,890 people in India in 2023 (MoRTH).</p>
+    <p>First thing I will build: a ComplyFleet add-on for the corridors our fleets already run — Grok-powered X monitoring, incident verification and fleet-manager alerts, measured on how many minutes earlier it warns and how rarely it is wrong.</p>
+  </section>
+
+  <section>
+    <h2>What I would do in Grok for Builders</h2>
+    <p>Most applicants will ask for Ultra. I am asking for a workload. I ship complete products alone, I measure everything I build, and I will put Grok through real work from the first week — and everything I run on it gets measured and reported back — numbers, not opinions.</p>
+
+    <h3>From week one</h3>
+    <ul>
+      <li>Make Grok Build a daily driver on live product work — new features and fixes on ComplyFleet, a production codebase of about 209,000 lines — and file detailed feedback and bug reports from that real use, with reproductions.</li>
+      <li>Add Grok as a provider in PitchVio Evals and publish the side-by-side prompt comparison results openly, so anyone can see exactly where Grok wins.</li>
+      <li>Run new Grok models through ComplyFleet Gym's 214 container-verified tasks and share the full score breakdown with the team — 8 reward dimensions per task, the same honest calibration I publish for every model, Grok included.</li>
+      <li>Use the direct line to the team the way it is meant to be used — bug reports with clear reproductions from production workloads, and honest, structured feedback on early-access models and features, good or bad.</li>
+    </ul>
+
+    <h3>In the first month</h3>
+    <ul>
+      <li>Start VaaniEval (above) with Grok Voice as the simulated caller for Hindi and Hinglish test packs.</li>
+      <li>Prototype CrashPulse's Grok-powered X monitoring on the corridors our fleets already run, and measure the two numbers that matter: minutes of early warning, and false-alert rate.</li>
+      <li>Test early-access models and features before launch, and share what I build — progress, results and demos — publicly on X (@BhargavThapar) as I go.</li>
+    </ul>
+
+    <p>I build fast, I finish what I start, and everything above is work I am already set up to do — Grok would make it faster, broader, and measurable.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/bhargavthaparbusiness" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://x.com/BhargavThapar" target="_blank" rel="noopener">X — @BhargavThapar</a> ·
+    <a href="https://pitchvio.com" target="_blank" rel="noopener">pitchvio.com</a>
+  </footer>
+
+</div>
+</body>
+</html>
